@@ -1,4 +1,4 @@
-/* Интерфейс отделён от расчётов. Все шесть задач решает erlang.js. */
+
 (function () {
   'use strict';
   const tasks = [
