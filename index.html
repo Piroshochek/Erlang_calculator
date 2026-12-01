@@ -11,6 +11,36 @@
     <div class="brand"><span class="brand-symbol" aria-hidden="true">E</span><div><strong>Эрланг</strong><span>Калькулятор модели с отказами</span></div></div>
     <div class="project">МТУСИ · Теория телетрафика<br><strong>Проектная группа 4</strong></div>
   </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <p class="eyebrow">Шесть расчётных задач</p>
+      <nav id="task-navigation" aria-label="Выбор расчётной задачи"></nav>
+      <div class="sidebar-note"><strong>M/M/v/v</strong><p>Одна заявка занимает один канал. Если все каналы заняты, заявка получает отказ. Очереди нет.</p></div>
+      <details class="reference"><summary>Обозначения и пределы</summary><dl><dt>a · Эрл</dt><dd>Предложенная нагрузка, от 0 до 1 000 000.</dd><dt>v · каналы</dt><dd>Целое число от 1 до 10 000.</dd><dt>p · доля</dt><dd>Вероятность отказа. Для обратных задач: 0 &lt; p &lt; 1.</dd><dt>m · каналы</dt><dd>Среднее число занятых каналов. Может быть дробным.</dd></dl><p>Программа сообщает, если искомый результат выходит за рабочие пределы.</p></details>
+    </aside>
+
+    <section class="content" aria-labelledby="task-title">
+      <div class="heading-row"><div><p class="eyebrow" id="task-label"></p><h1 id="task-title"></h1></div><button type="button" id="example-button" class="secondary">Подставить пример</button></div>
+      <p class="intro" id="task-description"></p>
+      <form id="calculator-form" novalidate>
+        <div id="input-fields" class="fields"></div>
+        <div class="form-bottom"><button class="primary" type="submit">Рассчитать</button><p id="input-rule"></p></div>
+      </form>
+      <p class="error" id="error-message" role="alert" hidden></p>
+
+
+
+      <section class="case-study" aria-labelledby="case-title">
+        <div class="section-heading"><div><p class="eyebrow">Учебный сценарий</p><h2 id="case-title">Голосовой шлюз в час пик</h2></div><button type="button" id="growth-button" class="secondary">Рассчитать рост на 25%</button></div>
+        <p>240 заявок в час, средняя сессия 180 секунд. Предложенная нагрузка: <strong>a = 240 × 180 / 3600 = 12 Эрл.</strong> Требуемая доля отказов меньше 1%.</p>
+        <div class="table-scroll"><table><thead><tr><th>Ситуация</th><th>Нагрузка a</th><th>Каналы v</th><th>Отказы p</th></tr></thead><tbody id="case-table"></tbody></table></div>
+        <p class="muted">Это расчётный пример, а не измерения реальной сети. Модель описывает приём сеансов без очереди.</p>
+      </section>
+
+      <details class="theory"><summary>Формулы и принцип работы</summary><div class="theory-body"><p><strong>Предложенная нагрузка:</strong> a = λ · h. Если λ задана в заявках за час, а h в секундах, то a = λ · h / 3600.</p><p><strong>Рекурсия Эрланга:</strong> B₀ = 1; Bᵣ = a · Bᵣ₋₁ / (r + a · Bᵣ₋₁). Вероятность отказа p = Bᵥ.</p><p><strong>Средняя занятость:</strong> m = a · (1 − p). Отношение m / v характеризует среднюю загрузку одного канала.</p><p><strong>Подбор ресурса:</strong> выбирается первое целое v, для которого B(v, a) &lt; p<sub>норм</sub>. При точном равенстве норме добавляется следующий канал. В задачах с подбором v программа отдельно показывает заданные и фактические характеристики.</p><p><strong>Обратные задачи по нагрузке:</strong> программа делит интервал поиска пополам. В задачах 3 и 6 сначала применяются прямые формулы p = 1 − m / a и a = m / (1 − p).</p><p><strong>Точность:</strong> для бисекции используется относительный критерий ширины интервала по a, равный 10⁻¹⁰, и проверка невязки. Вычисления выполняются в типе JavaScript Number. Крайне малые вероятности могут округляться к нулю.</p></div></details>
+    </section>
+  </main>
   <footer>Кузьмин Е. Д. · Кусков К. И. · Рыбалко В. В. · Заикин Д. А.<br>УБСС2405 · 2026 · Расчёты выполняются локально, без подключения к интернету.</footer>
   <script src="erlang.js"></script>
   <script src="app.js"></script>
