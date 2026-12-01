@@ -29,7 +29,16 @@
       </form>
       <p class="error" id="error-message" role="alert" hidden></p>
 
-
+      <section id="result-section" aria-labelledby="result-title" hidden>
+        <div class="section-heading"><h2 id="result-title">Результат расчёта</h2><button id="save-button" class="text-button" type="button">Сохранить расчёт .txt</button></div>
+        <div class="results" id="result-values"></div>
+        <p class="result-caption" id="result-caption"></p>
+        <div class="explanation-grid">
+          <section><h3>Как получен результат</h3><ol class="steps" id="calculation-steps"></ol><p id="method-info" class="muted"></p></section>
+          <section id="check-section"><h3 id="check-title">Проверка</h3><div id="check-content"></div></section>
+        </div>
+        <section class="plot-section"><div class="section-heading"><h3>Потери и число каналов</h3><span class="muted" id="plot-subtitle"></span></div><div id="loss-plot" class="plot"></div><p class="plot-note">Точки рассчитаны для одной и той же нагрузки. Дополнительные каналы уменьшают вероятность отказа.</p></section>
+      </section>
 
       <section class="case-study" aria-labelledby="case-title">
         <div class="section-heading"><div><p class="eyebrow">Учебный сценарий</p><h2 id="case-title">Голосовой шлюз в час пик</h2></div><button type="button" id="growth-button" class="secondary">Рассчитать рост на 25%</button></div>
